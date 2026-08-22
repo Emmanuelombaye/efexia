@@ -6392,19 +6392,24 @@ body {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  overflow: visible;
+  overflow: hidden;
 }
 
 .tx-cutout .responsive-picture {
-  display: contents;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 460px;
 }
 
-.tx-cutout img {
+.tx-cutout img,
+.tx-cutout .tx-cutout__img {
   display: block;
-  width: auto;
+  width: 100%;
   max-width: 100%;
-  height: auto;
-  max-height: 460px;
+  height: 460px;
   object-fit: contain;
   object-position: bottom center;
   filter: drop-shadow(0 16px 32px rgba(23, 37, 84, 0.18));
@@ -6454,10 +6459,15 @@ body {
 }
 
 .tx-product__vial .responsive-picture {
-  display: contents;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  height: 100%;
 }
 
-.tx-product__vial img {
+.tx-product__vial img,
+.tx-product__vial .tx-vial {
   display: block;
   width: auto;
   max-width: 100%;
@@ -6563,7 +6573,19 @@ body {
   }
 
   .tx-cutout {
-    display: none;
+    display: flex;
+    min-height: 280px;
+    margin-bottom: -2.25rem;
+    z-index: 1;
+  }
+
+  .tx-cutout .responsive-picture {
+    min-height: 280px;
+  }
+
+  .tx-cutout img,
+  .tx-cutout .tx-cutout__img {
+    height: 280px;
   }
 
   .tx-product {

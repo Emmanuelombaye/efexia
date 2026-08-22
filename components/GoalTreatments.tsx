@@ -155,12 +155,14 @@ export default function GoalTreatments({ locale }: GoalTreatmentsProps) {
           role="tabpanel"
           aria-labelledby={`tx-tab-${active.id}`}
         >
-          <div className="tx-cutout" aria-hidden="true">
+          <div className="tx-cutout">
             <ResponsiveImage
               src={active.image}
-              alt=""
+              alt={active.imageAlt}
               className="tx-cutout__img"
               sizes="(max-width: 900px) 92vw, 46vw"
+              loading="eager"
+              fetchPriority="high"
             />
           </div>
 
@@ -174,9 +176,10 @@ export default function GoalTreatments({ locale }: GoalTreatmentsProps) {
               <div className="tx-product__vial">
                 <ResponsiveImage
                   src={active.vial}
-                  alt=""
+                  alt={`${active.title} vial`}
                   className="tx-vial"
                   sizes="180px"
+                  loading="eager"
                 />
               </div>
               <div className="tx-product__meta">
