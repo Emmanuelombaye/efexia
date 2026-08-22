@@ -23,7 +23,6 @@ lerna-debug.log*
 .env*.local
 
 # Editor
-.vscode/*
 !.vscode/extensions.json
 .idea
 .DS_Store
@@ -36,3 +35,4 @@ lerna-debug.log*
 # TypeScript
 next-env.d.ts
 *.tsbuildinfo
+config.bat

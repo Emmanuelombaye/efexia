@@ -1591,64 +1591,63 @@ html {
   position: relative;
 }
 
-.sticky-scroll-wrapper {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 60px;
-  max-width: 1100px;
+.how-steps {
+  list-style: none;
   margin: 64px auto 0;
+  padding: 0;
+  max-width: 1100px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.how-step {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 28px;
   align-items: stretch;
 }
 
-.sticky-image-col {
-  min-height: 100%;
+.how-step--flip {
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
 }
 
-.sticky-image-container {
-  position: sticky;
-  top: 120px;
-  height: min(520px, calc(100vh - 160px));
+.how-step--flip .how-step__media {
+  order: 2;
+}
+
+.how-step--flip .how-step__card {
+  order: 1;
+}
+
+.how-step__media {
+  margin: 0;
+  min-height: 280px;
   border-radius: 24px;
   overflow: hidden;
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
   background: #071018;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
 }
 
-.sticky-image-slide {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out;
-  transform: scale(1.05);
-  pointer-events: none;
-}
-
-.sticky-image-slide.active {
-  opacity: 1;
-  transform: scale(1);
-  z-index: 2;
-  pointer-events: auto;
-}
-
-.sticky-image-slide .responsive-picture {
+.how-step__media img {
   display: block;
   width: 100%;
   height: 100%;
-}
-
-.sticky-image-slide img {
-  width: 100%;
-  height: 100%;
+  min-height: 320px;
   object-fit: cover;
   object-position: center;
-  background: #071018;
+}
+
+.how-step__card {
+  padding: 36px 32px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
 }
 
 .sticky-steps-container {
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-  padding-bottom: 50vh; /* Allow last step to scroll up fully */
+  display: none;
 }
 
 .sticky-step-card {
@@ -2055,6 +2054,26 @@ html {
 }
 
 @media (max-width: 991px) {
+  .how-step,
+  .how-step--flip {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .how-step--flip .how-step__media,
+  .how-step--flip .how-step__card {
+    order: unset;
+  }
+
+  .how-step__media img {
+    min-height: 220px;
+    height: 220px;
+  }
+
+  .how-step__card {
+    padding: 28px 22px;
+  }
+
   .sticky-scroll-wrapper {
     grid-template-columns: 1fr;
     gap: 0;
@@ -2062,7 +2081,7 @@ html {
 
   .sticky-image-col,
   .sticky-image-container {
-    display: none; /* Hide sticky on mobile */
+    display: none;
   }
 
   .sticky-steps-container {
@@ -4175,21 +4194,6 @@ body.quiz-open {
 
   .burger-menu-btn.is-open .burger-icon span {
     background: var(--navy-dark);
-  }
-}
-
-.sticky-image-slide {
-  animation: imageCrossfade var(--motion-slow) var(--motion-ease-out) both;
-}
-
-@keyframes imageCrossfade {
-  from {
-    opacity: 0;
-    transform: scale(1.04);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
   }
 }
 

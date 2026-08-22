@@ -30,38 +30,12 @@ const CARE_MARQUEE_ITEMS = [
 
 function Home({ locale }: HomeProps) {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const [activeStep, setActiveStep] = useState(0);
-  
+
   // Rotating header typer effect
   const [wordIndex, setWordIndex] = useState(0);
   const [currentText, setCurrentText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
   const typerWords = TYPER_WORDS[locale];
-
-  useEffect(() => {
-    // Intersection Observer for Sticky Scroll steps
-    const stepElements = document.querySelectorAll('.sticky-step-card');
-    
-    if (stepElements.length === 0) return;
-    
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const index = parseInt(entry.target.getAttribute('data-index') || '0', 10);
-            setActiveStep(index);
-          }
-        });
-      },
-      { rootMargin: '-40% 0px -40% 0px', threshold: 0 }
-    );
-
-    stepElements.forEach((el) => observer.observe(el));
-
-    return () => {
-      stepElements.forEach((el) => observer.unobserve(el));
-    };
-  }, [locale]); // re-run if language changes because DOM might refresh
 
   useEffect(() => {
     const currentWord = typerWords[wordIndex];
@@ -237,54 +211,34 @@ function Home({ locale }: HomeProps) {
             <h2 className="retro-h2" style={{color: '#fff'}}>{t('howItWorksTitle')}</h2>
           </ScrollReveal>
 
-          <div className="sticky-scroll-wrapper">
-            {/* Left Sticky Column (Images) */}
-            <div className="sticky-image-col">
-              <div className="sticky-image-container">
-                {steps.map((step, index) => (
-                  <div
-                    key={step.number}
-                    className={`sticky-image-slide${activeStep === index ? ' active' : ''}`}
-                  >
-                    <ResponsiveImage
-                      src={step.image}
-                      alt={step.title}
-                      sizes="(max-width: 991px) 86vw, 500px"
-                      loading="eager"
-                    />
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Right Scrolling Column (Text Steps) */}
-            <div className="sticky-steps-container">
-              {steps.map((step, index) => (
-                <ScrollReveal
-                  key={step.number}
-                  as="div"
-                  data-index={index}
-                  variant={index % 2 === 0 ? 'slide-right' : 'slide-left'}
-                  delay={(index % 3) + 1}
-                  className={`sticky-step-card ${activeStep === index ? 'active' : ''} hover-lift`}
-                  onClick={() => { window.location.href = startCheckoutHref(); }}
-                  style={{ cursor: 'pointer' }}
-                >
+          <ol className="how-steps">
+            {steps.map((step, index) => (
+              <li key={step.number} className={`how-step${index % 2 === 1 ? ' how-step--flip' : ''}`}>
+                <div className="how-step__media">
+                  <img
+                    src={step.image}
+                    alt={step.title}
+                    width={1200}
+                    height={900}
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    decoding="async"
+                  />
+                </div>
+                <article className="how-step__card">
                   <div className="sticky-step-number">{step.number}</div>
                   <h3 className="sticky-step-title">{step.title}</h3>
                   <p className="sticky-step-desc">{step.desc}</p>
-                  <div className="sticky-mobile-img">
-                    <ResponsiveImage
-                      src={step.image}
-                      alt={step.title}
-                      sizes="calc(100vw - 96px)"
-                    />
-                  </div>
-                  <button className="sticky-step-link">{step.btnText}</button>
-                </ScrollReveal>
-              ))}
-            </div>
-          </div>
+                  <button
+                    type="button"
+                    className="sticky-step-link"
+                    onClick={() => { window.location.href = startCheckoutHref(); }}
+                  >
+                    {step.btnText}
+                  </button>
+                </article>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
