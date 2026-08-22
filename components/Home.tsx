@@ -97,7 +97,7 @@ function Home({ locale }: HomeProps) {
       title: t('step1Title'),
       desc: t('step1Desc'),
       btnText: t('step1Btn'),
-      image: '/images/diagnostic_kit.webp'
+      image: '/images/how-it-works-intake.png'
     },
     {
       number: 2,
@@ -111,14 +111,14 @@ function Home({ locale }: HomeProps) {
       title: t('step3Title'),
       desc: t('step3Desc'),
       btnText: t('step3Btn'),
-      image: '/images/discreet_packaging.webp'
+      image: '/images/how-it-works-plan.png'
     },
     {
       number: 4,
       title: t('step4Title'),
       desc: t('step4Desc'),
       btnText: t('step4Btn'),
-      image: '/images/semaglutide_vial.webp'
+      image: '/images/how-it-works-fulfillment.png'
     }
   ];
 
@@ -239,13 +239,21 @@ function Home({ locale }: HomeProps) {
 
           <div className="sticky-scroll-wrapper">
             {/* Left Sticky Column (Images) */}
-            <div className="sticky-image-container">
-              <div className="sticky-image-slide active" key={steps[activeStep].number}>
-                <ResponsiveImage
-                  src={steps[activeStep].image}
-                  alt={steps[activeStep].title}
-                  sizes="500px"
-                />
+            <div className="sticky-image-col">
+              <div className="sticky-image-container">
+                {steps.map((step, index) => (
+                  <div
+                    key={step.number}
+                    className={`sticky-image-slide${activeStep === index ? ' active' : ''}`}
+                  >
+                    <ResponsiveImage
+                      src={step.image}
+                      alt={step.title}
+                      sizes="(max-width: 991px) 86vw, 500px"
+                      loading="eager"
+                    />
+                  </div>
+                ))}
               </div>
             </div>
 

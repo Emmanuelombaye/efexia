@@ -1597,17 +1597,21 @@ html {
   gap: 60px;
   max-width: 1100px;
   margin: 64px auto 0;
-  align-items: flex-start;
+  align-items: stretch;
+}
+
+.sticky-image-col {
+  min-height: 100%;
 }
 
 .sticky-image-container {
   position: sticky;
   top: 120px;
-  height: 500px;
+  height: min(520px, calc(100vh - 160px));
   border-radius: 24px;
   overflow: hidden;
   box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
-  background: var(--black);
+  background: #071018;
 }
 
 .sticky-image-slide {
@@ -1616,18 +1620,26 @@ html {
   opacity: 0;
   transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out;
   transform: scale(1.05);
+  pointer-events: none;
 }
 
 .sticky-image-slide.active {
   opacity: 1;
   transform: scale(1);
   z-index: 2;
+  pointer-events: auto;
+}
+
+.sticky-image-slide .responsive-picture {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .sticky-image-slide img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
   background: #071018;
 }
@@ -2048,6 +2060,7 @@ html {
     gap: 0;
   }
 
+  .sticky-image-col,
   .sticky-image-container {
     display: none; /* Hide sticky on mobile */
   }
@@ -2096,7 +2109,7 @@ html {
   .sticky-mobile-img img {
     width: 100%;
     height: 210px;
-    object-fit: contain;
+    object-fit: cover;
     object-position: center;
     background: rgba(255, 255, 255, 0.03);
   }
